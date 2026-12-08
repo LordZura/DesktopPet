@@ -3,6 +3,7 @@ import pygame
 pygame.init()
 
 screen = pygame.display.set_mode((640, 480))
+print(pygame.display.get_driver())
 pygame.display.set_caption("Pet")
 
 clock = pygame.time.Clock()
