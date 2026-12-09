@@ -27,6 +27,10 @@ sprite_blink = [
 
 
 sprite_idle = pygame.transform.scale_by(sprite_idle, 4)
+sprite_blink = [
+    pygame.transform.scale_by(sprite, 4)
+    for sprite in sprite_blink
+]
 
 current_sprite = sprite_idle
 
