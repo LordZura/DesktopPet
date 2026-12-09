@@ -18,10 +18,10 @@ windowX, windowY = window.position
 
 sprite_idle = pygame.image.load(assets / "Character" / "Idle" / "0.png").convert_alpha()
 
-# sprite_idle = pygame.transform.scale_by(sprite_idle, 1)
+sprite_idle = pygame.transform.scale_by(sprite_idle, 4)
 
-petX = 50
-petY = 50
+petX = 0
+petY = 0
 
 clock = pygame.time.Clock()
 running = True
@@ -45,7 +45,9 @@ while running:
 
     screen.fill((30, 30, 30))
 
-    screen.blit(sprite_idle, (petX, petY))
+    spriteRect = sprite_idle.get_rect(center=(100 + petX, 100 + petY))
+
+    screen.blit(sprite_idle, spriteRect)
 
     window.flip() 
 
