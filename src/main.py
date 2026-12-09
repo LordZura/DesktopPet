@@ -25,9 +25,12 @@ while running:
 
     data.screen.fill((30, 30, 30))
 
+    # eventRandomizer.firstEvent()
+    data.current_sprite = data.sprite_blink
+
     renderer.render()
 
-    data.window.flip() 
+    data.window.flip()  
 
     clock.tick(60)
 

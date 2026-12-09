@@ -16,8 +16,19 @@ windowX, windowY = window.position
 
 
 sprite_idle = pygame.image.load(assets / "Character" / "Idle" / "0.png").convert_alpha()
+sprite_blink = [
+    pygame.image.load(assets / "Character" / "Blink" / "Blink1.png").convert_alpha(),
+    pygame.image.load(assets / "Character" / "Blink" / "Blink2.png").convert_alpha(),
+    pygame.image.load(assets / "Character" / "Blink" / "Blink3.png").convert_alpha(),
+    pygame.image.load(assets / "Character" / "Blink" / "Blink4.png").convert_alpha(),
+    pygame.image.load(assets / "Character" / "Blink" / "Blink5.png").convert_alpha(),
+    pygame.image.load(assets / "Character" / "Blink" / "Blink6.png").convert_alpha(),
+]
+
 
 sprite_idle = pygame.transform.scale_by(sprite_idle, 4)
+
+current_sprite = sprite_idle
 
 petX = 0
 petY = 0
