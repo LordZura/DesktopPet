@@ -1,13 +1,16 @@
+
 import os
 os.environ["SDL_VIDEODRIVER"] = "x11"
 import pygame
 
 import renderer
 import eventRandomizer
+import animations
 import data
 
 clock = pygame.time.Clock()
 running = True
+
 
 def UpdateWindow(changeX, changeY):
     global windowX, windowY
@@ -16,6 +19,7 @@ def UpdateWindow(changeX, changeY):
 
     data.window.position = (data.windowX, data.windowY)
 
+
 UpdateWindow(0, 0)
 
 while running:
@@ -23,17 +27,15 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    data.screen.fill((30, 30, 30))
+    eventRandomizer.update()
+    animations.update()
 
-    # eventRandomizer.firstEvent()
-    data.current_sprite = data.sprite_blink
+    data.screen.fill((30, 30, 30))
 
     renderer.render()
 
-    data.window.flip()  
+    data.window.flip()
 
     clock.tick(60)
-
-
 
 pygame.quit()
