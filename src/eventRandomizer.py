@@ -3,19 +3,18 @@ import pygame
 import random
 import animations
 
-event_delay = 3000
 last_event = pygame.time.get_ticks()
+
+blink_delay = 5000
+busy = False
 
 
 def blink():
     animations.startBlink()
 
+def move():
+    pass
 
-events = [blink]
-
-
-def firstEvent():
-    random.choice(events)()
 
 
 def update():
@@ -23,7 +22,7 @@ def update():
 
     current_time = pygame.time.get_ticks()
 
-    if current_time - last_event >= event_delay:
-        if not animations.blink_active:
-            firstEvent()
-            last_event = current_time
+    if current_time - last_event >= blink_delay + random.randint(-2000, 2000) and not busy:
+        last_event = current_time
+        blink()
+
