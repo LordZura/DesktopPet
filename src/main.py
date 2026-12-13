@@ -7,20 +7,14 @@ import renderer
 import eventRandomizer
 import animations
 import data
+import windowUpdate
 
 clock = pygame.time.Clock()
 running = True
 
 
-def UpdateWindow(changeX, changeY):
-    global windowX, windowY
-    data.windowX += changeX
-    data.windowY += changeY
 
-    data.window.position = (data.windowX, data.windowY)
-
-
-UpdateWindow(0, 0)
+windowUpdate.UpdateWindow(0, 0)
 
 while running:
     for event in pygame.event.get():
