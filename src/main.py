@@ -1,6 +1,8 @@
 
 import os
-os.environ["SDL_VIDEODRIVER"] = "x11"
+import sys
+if sys.platform.startswith("linux"):
+    os.environ["SDL_VIDEODRIVER"] = "x11"
 import pygame
 
 import renderer

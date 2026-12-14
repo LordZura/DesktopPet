@@ -90,7 +90,7 @@ def update():
 
         if current_time - last_busy >= current_busy_time:
             busy = False
-            move_direction = 0
+            move_direction = 0  
 
 
     if current_time - last_blink >= next_blink_delay and not busy:
